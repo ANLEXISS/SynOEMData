@@ -1,14 +1,21 @@
-# SynoraOEM Repository Instructions
+# Synora OEM repository instructions
 
-## Milestone completion and report publishing
+## Scope
 
-For each milestone task in this repository:
+This repository is a source-bearing OEM engineering fork, not a documentation
+mirror. Read `README.md`, `SYNORA_DOCUMENTATION_WORKFLOW.md` and the relevant
+architecture report before changing a module boundary.
 
-1. Read [`SYNORA_DOCUMENTATION_WORKFLOW.md`](SYNORA_DOCUMENTATION_WORKFLOW.md) before changing or publishing milestone documentation.
-2. Complete the implementation and run the validation required by that milestone. Record actual results and limitations in the appropriate report under `docs/`.
-3. Do not describe incomplete or failed validation as a successful milestone. Record a failed, pending, or hardware-unverified status accurately.
-4. Before publishing, review the Markdown security exclusions and run the secret scan through the synchronization command.
-5. After validation and report updates, run `tools/sync-documentation.sh --validated`. The command copies only approved Markdown, commits changes, and pushes to `ANLEXISS/SynOEMData`.
-6. If synchronization fails, preserve the local worktree and commit, report `PENDING`, and retry at the next authorized execution. Never claim publication without a confirmed push and commit hash.
+## Change discipline
 
-Do not add scheduled tasks, background services, global Git settings, credentials, or production changes for documentation publishing.
+1. Keep module ownership consistent with `modules/manifest.json` and run
+   `make architecture-check` after structural changes.
+2. Run the smallest deterministic test target covering the change. Record actual
+   failures and limitations; never convert missing hardware or models into a pass.
+3. Update documentation with the implementation it describes.
+4. Do not run `tools/sync-documentation.sh` for routine publication. It is a
+   legacy helper whose documentation-only assumptions no longer apply.
+5. Do not add credentials, private datasets, recordings, runtime state,
+   background services or machine-specific absolute paths.
+6. Reconcile changes from Synora explicitly. Never overwrite this fork from
+   another working tree or claim cross-repository validation without rerunning it.

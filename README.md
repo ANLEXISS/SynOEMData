@@ -1,8 +1,11 @@
-# Synora OEM Architecture Workspace
+# Synora OEM Engineering Fork
 
-Isolated engineering workspace for modularizing and validating the Synora V1 codebase without changing its process topology or runtime contracts.
+Engineering fork for modularizing and validating the Synora V1 codebase toward
+OEM composition without changing its established runtime contracts by default.
 
-> **Status:** architecture and refactoring workspace, not a standalone OEM product. The repository records an intermediate technical state and makes no production-readiness claim.
+> **Status:** source-bearing architecture and refactoring fork, not a standalone
+> OEM product and not a documentation-only mirror. The repository records an
+> intermediate technical state and makes no production-readiness claim.
 
 ## Purpose
 
@@ -47,11 +50,17 @@ These commands validate repository rules and available software paths. They do n
 | [`16-modularization-validation.md`](docs/architecture/16-modularization-validation.md) | Refactoring validation evidence |
 | [`modules/manifest.json`](modules/manifest.json) | Machine-readable module registry |
 | [`SYNORA_V1_PROGRESS_AUDIT.md`](SYNORA_V1_PROGRESS_AUDIT.md) | V1 progress and qualification boundary |
-| [`SYNORA_DOCUMENTATION_WORKFLOW.md`](SYNORA_DOCUMENTATION_WORKFLOW.md) | Documentation maintenance workflow |
+| [`SYNORA_DOCUMENTATION_WORKFLOW.md`](SYNORA_DOCUMENTATION_WORKFLOW.md) | Historical publishing workflow and current documentation rules |
+| [`docs/README.md`](docs/README.md) | Documentation map and lifecycle |
 
 ## Provenance and limitations
 
-This repository was derived from a Synora V1 working tree and retains small test fixtures required by the Go tests and central harness. Build output, binaries, Python bytecode, Node modules and large model or video artifacts are excluded.
+This repository was derived from a Synora V1 working tree. It intentionally
+contains source code, module descriptors, architecture checks and the fixtures
+required by its deterministic test harnesses. It is developed independently
+from the canonical Synora repository; shared paths may diverge and are never
+updated by an implicit documentation sync. Build output, binaries, Python
+bytecode, Node modules and large model or video artifacts are excluded.
 
 The registry describes existing code. It does not claim that absent Voice, OEM adapter or dynamic loading capabilities are implemented.
 

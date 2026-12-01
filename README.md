@@ -57,6 +57,6 @@ The registry describes existing code. It does not claim that absent Voice, OEM a
 
 ## License
 
-Original code in this workspace is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use, compensated professional use, and use intended to provide a commercial advantage require a separate license from the copyright holder.
+Original code in this workspace is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use, including paid products or services built on the software, requires a separate license from the copyright holder.
 
 Third-party components keep their own licenses. In particular, the bundled MediaMTX material under `tools/mediamtx/` remains under its upstream MIT license.

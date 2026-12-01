@@ -1,31 +1,62 @@
-# Synora OEM workspace
+# Synora OEM Architecture Workspace
 
-This is an isolated working copy of the Synora V1 source tree for OEM
-architecture work. It keeps one Go module and existing process entrypoints.
-M1.2 moved Vision from `internal/discovery/vision` to `internal/vision` and
-topology from `internal/topology` to `internal/intelligence/topology`. It added
-injected lifecycle and network station-source interfaces. Worker protocol,
-process entrypoints, and runtime behavior are preserved.
+Isolated engineering workspace for modularizing and validating the Synora V1 codebase without changing its process topology or runtime contracts.
 
-The architecture inventory and M1.2 audit are in
-[`docs/architecture/`](docs/architecture/). Start with
-[`11-module-boundaries.md`](docs/architecture/11-module-boundaries.md),
-[`16-modularization-validation.md`](docs/architecture/16-modularization-validation.md),
-and the machine-readable [`modules/manifest.json`](modules/manifest.json).
+> **Status:** architecture and refactoring workspace, not a standalone OEM product. The repository records an intermediate technical state and makes no production-readiness claim.
 
-The copy includes the source repository's pre-existing working-tree changes in
-`Makefile`, `bootstrap/`, and `camera/`. Git metadata, build outputs, binaries,
-Python bytecode, node modules, generated web output, and large model/video
-artifacts are excluded. Two small JSON-only V1/V3 dry-run bundles (496 KB
-total) are retained at their original paths because Go tests and the central
-harness directly require them. No Git remote or commit was created.
+## Purpose
 
-The module registry describes existing code and labels absent Voice and
-Automation implementations as not implemented. `make architecture-check`
-checks descriptors and Go package boundaries; `make test` includes that check.
-No OEM adapters, new algorithms, dynamic plugin loading, or service split were
-implemented. The deployment remains Linux/systemd-specific; other host
-integrations are future work documented in the roadmap.
+This workspace keeps a single Go module and the existing process entrypoints while making logical ownership explicit across six areas:
 
-The original source repository is `/home/rock/Synora-v1`. Treat it as read-only
-while working in this OEM copy.
+- Foundation
+- Intelligence
+- Vision
+- Automation
+- Integration
+- Platform
+
+The M1.2 work moved Vision into `internal/vision`, moved topology into `internal/intelligence/topology`, and introduced injectable lifecycle and network station-source boundaries. Existing worker protocols and runtime behavior are intentionally preserved.
+
+## Current boundaries
+
+- Module descriptors live under [`modules/`](modules/).
+- The architecture checker compares those descriptors with the actual Go import graph.
+- Voice has no production implementation.
+- Automation has deterministic dry-run policy but no physical action adapter.
+- Deployment remains Linux/systemd-specific.
+- There is no dynamic plug-in loader, per-module Go module or vendor camera adapter.
+
+See [`docs/architecture/11-module-boundaries.md`](docs/architecture/11-module-boundaries.md) for the implemented and target architecture.
+
+## Validation
+
+Run the architecture checks and the repository's central test target with:
+
+```bash
+make architecture-check
+make test
+```
+
+These commands validate repository rules and available software paths. They do not qualify absent hardware, external models, live cameras or production deployment.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [`11-module-boundaries.md`](docs/architecture/11-module-boundaries.md) | Current ownership and target boundaries |
+| [`16-modularization-validation.md`](docs/architecture/16-modularization-validation.md) | Refactoring validation evidence |
+| [`modules/manifest.json`](modules/manifest.json) | Machine-readable module registry |
+| [`SYNORA_V1_PROGRESS_AUDIT.md`](SYNORA_V1_PROGRESS_AUDIT.md) | V1 progress and qualification boundary |
+| [`SYNORA_DOCUMENTATION_WORKFLOW.md`](SYNORA_DOCUMENTATION_WORKFLOW.md) | Documentation maintenance workflow |
+
+## Provenance and limitations
+
+This repository was derived from a Synora V1 working tree and retains small test fixtures required by the Go tests and central harness. Build output, binaries, Python bytecode, Node modules and large model or video artifacts are excluded.
+
+The registry describes existing code. It does not claim that absent Voice, OEM adapter or dynamic loading capabilities are implemented.
+
+## License
+
+Original code in this workspace is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use, compensated professional use, and use intended to provide a commercial advantage require a separate license from the copyright holder.
+
+Third-party components keep their own licenses. In particular, the bundled MediaMTX material under `tools/mediamtx/` remains under its upstream MIT license.
